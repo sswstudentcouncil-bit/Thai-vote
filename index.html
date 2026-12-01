@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>โหวตคุณครูแต่งชุดไทย</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#faf6f0;--card:#fff;--ink:#2b2118;--mute:#7a6b5d;--line:#eadfce;--accent:#b4232a;--accent-ink:#fff;--gold:#c8962e;--soft:#f6ecdc;--ok:#2f7d4f;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1511;--card:#261f19;--ink:#f3e9dc;--mute:#b3a291;--line:#3a3027;--accent:#e0555b;--accent-ink:#1a1511;--gold:#e0b45a;--soft:#33291f;--ok:#6fcf97;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#1a1511;--card:#261f19;--ink:#f3e9dc;--mute:#b3a291;--line:#3a3027;--accent:#e0555b;--accent-ink:#1a1511;--gold:#e0b45a;--soft:#33291f;--ok:#6fcf97;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Thai",system-ui,-apple-system,"Sarabun",sans-serif;line-height:1.5}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 40px}
+h1{font-size:20px;margin:4px 0 0}
+.sub{color:var(--mute);font-size:13px;margin:0 0 12px}
+.banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:none}
+.tabs{display:flex;gap:6px;margin:10px 0 14px}
+.tab{flex:1;padding:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.tab.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.label{font-size:13px;color:var(--mute);margin:8px 0 6px}
+.judges{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.chip{padding:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:13px;cursor:pointer;text-align:center}
+.chip b{display:block;font-size:16px}
+.chip.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.chip.done{color:var(--ok)}
+.prog{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:14px 0 6px}
+.slot{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-bottom:8px;cursor:pointer;min-height:54px}
+.slot.off{opacity:.5;pointer-events:none}
+.pt{flex:none;width:38px;height:38px;border-radius:50%;background:var(--soft);color:var(--gold);display:grid;place-items:center;font-weight:700;font-size:18px}
+.slot.has .pt{background:var(--accent);color:var(--accent-ink)}
+.nm{flex:1;font-weight:600}
+.nm.empty{color:var(--mute);font-weight:400}
+.x{flex:none;border:0;background:transparent;color:var(--mute);font-size:20px;padding:6px 10px;cursor:pointer}
+.res{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px}
+.row{display:flex;align-items:baseline;gap:8px}
+.rk{flex:none;width:28px;font-weight:700;color:var(--gold)}
+.row .nm{font-weight:600}
+.tot{font-weight:700;font-size:18px;color:var(--accent)}
+.bar{height:6px;background:var(--soft);border-radius:4px;margin-top:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px;transition:width .3s}
+.small{font-size:12px;color:var(--mute)}
+.stat{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.stat span{background:var(--soft);border-radius:999px;padding:3px 10px;font-size:12px}
+.sheet{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center;z-index:20}
+.sheet.show{display:flex}
+.panel{background:var(--bg);width:100%;max-width:560px;height:82%;border-radius:18px 18px 0 0;display:flex;flex-direction:column;padding:14px 14px calc(10px + env(safe-area-inset-bottom,0px))}
+.ph{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.ph b{font-size:16px}
+.srch{width:100%;padding:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:16px;margin-bottom:8px}
+.list{flex:1;overflow-y:auto}
+.opt{display:flex;justify-content:space-between;width:100%;text-align:left;padding:12px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.opt:disabled{opacity:.45;cursor:default}
+.btn{width:100%;padding:12px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.btn.ghost{width:auto;padding:8px 14px;font-size:13px;color:var(--mute)}
+.btn.danger{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn:disabled{opacity:.5}
+.hint{padding:20px;text-align:center;color:var(--mute)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>ประกวดคุณครูแต่งชุดไทย</h1>
+  <p class="sub">ระบบโหวตคะแนนแบบเรียลไทม์ (เวอร์ชันทดลอง)</p>
+  <div class="banner" id="banner"></div>
+  <div class="tabs">
+    <button class="tab on" id="tabVote">ให้คะแนน</button>
+    <button class="tab" id="tabRes">คะแนนรวม</button>
+  </div>
+
+  <section id="vVote">
+    <div class="label">คุณคือกรรมการคนที่</div>
+    <div class="judges" id="judges"></div>
+    <div id="slotsBox" style="display:none">
+      <div class="prog"><span>เลือกแล้ว <b id="cnt">0</b>/10 คน</span><span>แต่ละคะแนนใช้ได้ครั้งเดียว</span></div>
+      <div id="slots"></div>
+    </div>
+  </section>
+
+  <section id="vRes" style="display:none">
+    <div class="stat" id="stat"></div>
+    <div id="results"></div>
+    <div style="margin-top:24px;text-align:center"><button class="btn ghost" id="resetBtn">รีเซ็ตคะแนนทั้งหมด (แอดมิน)</button></div>
+  </section>
+</div>
+
+<div class="sheet" id="sheet">
+  <div class="panel">
+    <div class="ph"><b id="pTitle"></b><button class="x" id="pClose">✕</button></div>
+    <input class="srch" id="q" type="search" placeholder="ค้นหาชื่อครู..." autocomplete="off">
+    <div class="list" id="plist"></div>
+  </div>
+</div>
+
+<div class="sheet" id="rsheet">
+  <div class="panel" style="height:auto;max-height:90%">
+    <div class="ph"><b>รีเซ็ตคะแนนทั้งหมด</b><button class="x" id="rClose">✕</button></div>
+    <p class="small" style="margin:0 0 10px">คะแนนของกรรมการทั้ง 5 คนจะถูกลบถาวร กู้คืนไม่ได้ ใส่รหัสแอดมินเพื่อยืนยัน</p>
+    <input class="srch" id="pin" type="password" inputmode="numeric" placeholder="รหัสแอดมิน" autocomplete="off">
+    <div id="rMsg" class="small" style="min-height:22px;color:var(--accent)"></div>
+    <button class="btn danger" id="rGo">ลบคะแนนทั้งหมด</button>
+  </div>
+</div>
+
+<script>
+let FB=null;
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBPNUcWdqFZEwLeNkpjSm4T8DZtAXl0zMc",
+  authDomain: "form-491c9.firebaseapp.com",
+  projectId: "form-491c9",
+  storageBucket: "form-491c9.firebasestorage.app",
+  messagingSenderId: "831928658343",
+  appId: "1:831928658343:web:aa738e163a73823480ee82"
+};
+const COL = "thaiVote_ballots";
+
+// ===== รายชื่อครูและบุคลากร (ปีการศึกษา 2569) : เพิ่ม/แก้ชื่อตรงนี้ เรียงลำดับเลขตามรายการ =====
+const NAMES=["นางกษมาพร ชวาลิต","นางจิตติมา วรชาติ","นางอิสริญ บุญหนัก","นางจิตติมา มุขพริ้ม","นายชวินทร์วิชญ์ สุทธิสิน","นายจีรศักดิ์ ภู่ทับทิม","นางสาวกัญน์ภัสสรณ์ ศรีเมือง","นายชินภัทร แสงสุวรรณ","นายวิษณุ อินทโรภาส","นางวาสนา ด้วงรอด","นางสาวฉวีวรรณ กู้เมือง","นายชัชพงษ์ หงษ์สุวรรณ","นายชัยรัตน์ ตั๋นสกุล","นางสาวอภิญญา แก้วมณี","นางสาวปภาดา มณีนวล","นางสาวกุลธิดา ซังธาดา","นางสาวคณิตา มูลแก้ว","นายอภิเชษฐ์ อุตสาหไศย","นายนัสธี ศิริโพธิ์","นายสืบไท ศรีอรุณ","นางสาวอนันติยา หารี","นางสาววรรณวิษา เมฆสุข","นางพิมลพรรณ วงศ์สวัสดิ์","นางสาวชนกชนม์ บุญรัตนวิจิตร์","นางสาวอัญชลี อักษรกิตติ์","นางกรรณิการ์ พรหมหาญ","นางสาวบุษยารัตน์ พรมมี","ว่าที่ร้อยตรีหญิงกนิษฐา ไหมแก้ว","นางสุนันทา สกลวิรัตน์","นางสาวณัฐฐ์สุภางค์ การรักษณี","นางสาวณัชชา แสงอรุณ","นายพยุงศักดิ์ นาคอุดม","นางศันสนีย์ ชูกะสิ","นางสาวอุไรพร กองเจริญ","นายศิริศักดิ์ คลิ้งคงอินทร์","นายผดุงศักดิ์ ผิวนวล","นางสาวชนกวรรณ ฉิมสะอาด","นางสาวศรินยา วงษ์ช่างหล่อ","นางสาวนิธิยา ทองยวน","นางสาวพัสตราภรณ์ สักคุณี","นางสาวอ้อมอรุณ บุญอบ","นางเนาวรัตน์ ภู่ทับทิม","นางสาวพรพิมล อ้นกรูด","นางสาวสุภาวรรณ นามไธสง","นางสาวมลทิรา เอี่ยมสอาด","นางสาวภาวิณี พูลเกิด","นางสุริสา พรมม่วง","นายณภัทรภพ สุวรรณมณี","นางสาวทิพวรรณ ขวัญแก้ว","นายกฤษฎา กาลสงค์","นางสาวนูรีดา ยีหะ","นางอุบลรัตน์ จันทร์แก้ว","นางสาวนันทลักษณ์ เกษาพันธ์","นางสาววรรณนิตา สุขสบาย","นางสาวรุ่งทิพย์ บุญเที่ยงธรรม","นางสาวณัฐกานต์ ปิลกะพันธ์","นางสาวพรชนก ชูศักดิ์","นายชัช เสนานอก","นางสาวศุภิสรา คล้ายทอง","นางสาวโสภิดา ม่วงหีต","นายภูมิรพี มีผล","นางสาววราภรณ์ กู้เมือง","นางสาวปิยวรรณ สุระชิต","นางสาวขวัญตา ดุนหลัง","นางณิชาภัทร อินทโรภาส","นางสาวอุไรวรรณ บุญประสงค์","นางสาวณัฐธิดา ชูสกล","นางสาวเสาวภา จันทร์ปาน","นายวันเสด็จ เภาสุบรรณ์","นางสาวจริยา รัตนทองมา","นางสาวชนิตา สำเภาอินทร์","นางสาวขวัญจิตต์ หอมชื่นใจ","นางสาวอันทิมา กรุงไกรจักร","นางสาวกัญญาธนัฏฐ์ ศิริวัฒน์","นายภานุวัฒน์ นวลพลับ","นายชนายุส บริสุทธิ์","นางระพีพรรณ วาสินธุ์","นางสาวอธิตตา เกษทองมา","นายสาริทธิ์ คงเกิด","นายวรรษภัทร มั่นเกษม","นางปิยา ครองไกรเวช","นางสาวดรัลรัตน์ ประสมทรัพย์","นางสาวยศวดี บุตรบุญ","นางพันธุ์ทิพย์ ศรีสมโภชน์","นายอัมรินทร์ ศรีสว่าง","นางสาวนวรัตน์ สังข์เรือง","นางสาวเสาวลักษณ์ สักคุณี","นางสาวชื่นกมล สอนสุวรรณ","นางสาวสุดคะนึง ปิ่นจอม","นางสาวกนกวรรณ ทองพรหม","นางสาวกนกวรรณ กันชนะ","นางประกายทิพย์ ดอนกิจภัย","นายอังคาร์ เทพรัตนนันท์","นางศรินยา จิตกมลกานต์","นางสาวปิยนุช สมบัติมาก","นางสาวปาริชาติ รัตนวรรณ","นางสาวเกษราพร หนูคง","นายกิตติศักดิ์ ชะนา","นางวิไลพร กลิ่นสุคนธ์","นายชวนันท์ ทัศนาภูมิ","นางสาวธนัฏฐา ลิ่มสวัสดิ์","นางสาวหัสยา หมวดสุข","นางสาวโสภิตา สุทิน","นางสาวศศิธร จันทร์ประเสริฐ","นายวิศิษฐ์ บัวชุม","นางจินตนา มณีเสน","นางสาวจริยา โพธิรัตน์","นางสาวพันทิวา ชาญพลรบ","นางสาวนีรนุช พวงขาว","นายธีระเดช ไมล์ถึง","นางสาววีรวรรณ มณีนวล","นางวันเพ็ญ เนื้อแก้ว","นางสาวสุภกานต์ โพธิ์ขวาง","นางสาวเฉลิมขวัญ สาระอาภรณ์","นางสาวชนกานต์ วงษ์ปัญญา","นางสุภาพร เลี่ยงล้ำ","นางสาวอัญชนา ใจซื่อดี","นางสาวปิยะรัตน์ สังวระ","นางสาวกนกพร จันทร์บุญแก้ว","นางสาวนุศรา ชิณวงศ์","นางสาวอิสริญาภรณ์ ครุยทอง","นายไกรวิชญ์ ศรีฤทธิ์","นางสาวปวันรัตน์ หนูหีต","นางสาวมีซาน หนุนอนันต์","นางสาวอมรรัตน์ บุญสิน","นางยอดขวัญ คริสเตียนเซน","นางสมานจิต จิตจร","นางกนกวรรณ ศรีวะสุทธิ์","นางสาวกนกวรรณ ทวิชศรี","นางสาวพิมพ์ชนก พิทักษ์ธรรมคุณ","นางสาววิไลรัตน์ แซ่เอี้ยว","นายอวยชัย ทรงมุสิก","นางสาวพิมพ์ใจ ชูสกุล","นางมลฤดี สไตน์","นายรัตนันท์ การิกาญจน์","นางสาวศรีสุดา รัตนะ","นายนิวัฒน์ สร้อยศรี","นางสาวสุภาภรณ์ แซ่เซี่ยน","นางอรุณศรี มุขพริ้ม","นางสาวขวัญฤดี บุญแก้วสุข","นายณัฐวุฒิ ศรีสุวรรณ"];
+const TEACHERS=NAMES.map((n,i)=>({id:"t"+String(i+1).padStart(3,"0"),name:n}));
+const NAME={};TEACHERS.forEach(t=>NAME[t.id]=t.name);
+const JUDGES=5, PICKS=10;
+const ADMIN_PIN="2569"; // รหัสแอดมินสำหรับรีเซ็ตคะแนน เปลี่ยนได้ตรงนี้
+
+const $=id=>document.getElementById(id);
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+let db=null, me=null, mySlots={}, inited=false, gotSnap=false, allBallots={}, pickScore=null;
+
+function clean(b){const o={};if(b&&b.slots&&typeof b.slots==="object"){const used={};
+  for(let s=1;s<=PICKS;s++){const t=b.slots[s];if(typeof t==="string"&&NAME[t]&&!used[t]){o[s]=t;used[t]=1}}}return o}
+function totals(){const T={},C={};
+  Object.keys(allBallots).forEach(k=>{const sl=clean(allBallots[k]);
+    for(let s=1;s<=PICKS;s++){const t=sl[s];if(t){T[t]=(T[t]||0)+s;C[t]=(C[t]||0)+1}}});
+  return {T,C}}
+
+function initMine(){ if(!me||inited||(db&&!gotSnap)) return; mySlots=clean(allBallots["judge"+me]); inited=true; }
+
+// ----- บันทึก (ทีละครั้ง ไม่ซ้อนกัน) -----
+let saving=false, dirty=false;
+async function save(){
+  if(!db){allBallots["judge"+me]={slots:{...mySlots}};render();return}
+  if(saving){dirty=true;return}
+  saving=true;
+  try{ do{dirty=false;
+      await FB.setDoc(FB.doc(db,COL,"judge"+me),{judge:me,slots:{...mySlots},updated:Date.now()});
+    }while(dirty);
+  }catch(e){ banner("บันทึกไม่สำเร็จ ("+((e&&e.code)||"error")+") ลองใหม่อีกครั้ง") }
+  saving=false;
+}
+function banner(msg){const b=$("banner");if(msg){b.textContent=msg;b.style.display="block"}else b.style.display="none"}
+
+// ----- แสดงผล -----
+function render(){renderJudges();renderSlots();renderResults()}
+function renderJudges(){
+  const box=$("judges");box.textContent="";
+  for(let n=1;n<=JUDGES;n++){
+    const cnt=Object.keys(clean(allBallots["judge"+n])).length;
+    const b=el("button","chip"+(me===n?" on":"")+(cnt===PICKS?" done":""));
+    b.appendChild(el("b",null,String(n)));
+    b.appendChild(el("span",null,cnt===PICKS?"ครบ ✓":cnt+"/10"));
+    b.onclick=()=>{me=n;inited=false;mySlots={};try{localStorage.setItem("judge",n)}catch(e){}initMine();render()};
+    box.appendChild(b);
+  }
+}
+function renderSlots(){
+  $("slotsBox").style.display=me?"block":"none";
+  if(!me)return;
+  const ready=!(db&&!gotSnap);
+  $("cnt").textContent=Object.keys(mySlots).length;
+  const box=$("slots");box.textContent="";
+  for(let s=PICKS;s>=1;s--){
+    const t=mySlots[s];
+    const r=el("div","slot"+(t?" has":"")+(ready?"":" off"));
+    r.appendChild(el("div","pt",String(s)));
+    r.appendChild(el("div","nm"+(t?"":" empty"),t?NAME[t]:"แตะเพื่อเลือกครู ("+s+" คะแนน)"));
+    if(t){const x=el("button","x","✕");x.setAttribute("aria-label","ลบ");
+      x.onclick=ev=>{ev.stopPropagation();delete mySlots[s];save();render()};r.appendChild(x)}
+    r.onclick=()=>openPicker(s);
+    box.appendChild(r);
+  }
+}
+function renderResults(){
+  const {T,C}=totals();
+  const st=$("stat");st.textContent="";
+  const voted=[];for(let n=1;n<=JUDGES;n++)if(Object.keys(clean(allBallots["judge"+n])).length)voted.push(n);
+  st.appendChild(el("span",null,"กรรมการที่เริ่มให้คะแนน "+voted.length+"/"+JUDGES+" คน"));
+  const arr=Object.keys(T).map(id=>({id,t:T[id],c:C[id]})).sort((a,b)=>b.t-a.t||NAME[a.id].localeCompare(NAME[b.id],"th"));
+  st.appendChild(el("span",null,"ครูที่ได้คะแนน "+arr.length+" จาก "+TEACHERS.length+" คน"));
+  const box=$("results");box.textContent="";
+  if(!arr.length){box.appendChild(el("div","hint","ยังไม่มีคะแนน"));return}
+  const max=arr[0].t;let rank=0,prev=null;
+  arr.forEach((a,i)=>{
+    if(a.t!==prev){rank=i+1;prev=a.t}
+    const c=el("div","res"),r=el("div","row");
+    r.appendChild(el("div","rk",String(rank)));
+    r.appendChild(el("div","nm",NAME[a.id]));
+    r.appendChild(el("div","tot",String(a.t)));
+    c.appendChild(r);
+    c.appendChild(el("div","small","ได้จากกรรมการ "+a.c+" คน"));
+    const bar=el("div","bar"),f=el("i");f.style.width=Math.round(a.t/max*100)+"%";bar.appendChild(f);c.appendChild(bar);
+    box.appendChild(c);
+  });
+}
+
+// ----- ตัวเลือกครู + ค้นหา -----
+function openPicker(s){
+  pickScore=s;$("pTitle").textContent="เลือกครูให้ "+s+" คะแนน";$("q").value="";
+  $("sheet").classList.add("show");drawList();
+}
+function closePicker(){$("sheet").classList.remove("show");pickScore=null}
+function drawList(){
+  const q=$("q").value.trim().toLowerCase();
+  const usedAt={};Object.keys(mySlots).forEach(s=>usedAt[mySlots[s]]=s);
+  const box=$("plist");box.textContent="";
+  const hits=TEACHERS.filter(t=>!q||t.name.toLowerCase().includes(q));
+  if(!hits.length){box.appendChild(el("div","hint","ไม่พบชื่อที่ค้นหา"));return}
+  hits.forEach(t=>{
+    const b=el("button","opt");b.appendChild(el("span",null,t.name));
+    const u=usedAt[t.id];
+    if(u&&Number(u)!==pickScore){b.disabled=true;b.appendChild(el("span","small","ให้ "+u+" คะแนนแล้ว"))}
+    else if(u){b.appendChild(el("span","small","เลือกอยู่"))}
+    b.onclick=()=>{mySlots[pickScore]=t.id;closePicker();save();render()};
+    box.appendChild(b);
+  });
+}
+$("q").addEventListener("input",drawList);
+$("pClose").onclick=closePicker;
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closePicker()});
+
+// ----- แท็บ -----
+function tab(v){
+  $("vVote").style.display=v==="vote"?"block":"none";
+  $("vRes").style.display=v==="res"?"block":"none";
+  $("tabVote").classList.toggle("on",v==="vote");$("tabRes").classList.toggle("on",v==="res");
+}
+$("tabVote").onclick=()=>tab("vote");$("tabRes").onclick=()=>tab("res");
+
+// ----- รีเซ็ตคะแนนทั้งหมด -----
+const rsheet=$("rsheet");
+$("resetBtn").onclick=()=>{$("pin").value="";$("rMsg").textContent="";rsheet.classList.add("show")};
+$("rClose").onclick=()=>rsheet.classList.remove("show");
+rsheet.addEventListener("click",e=>{if(e.target===rsheet)rsheet.classList.remove("show")});
+$("rGo").onclick=async()=>{
+  if($("pin").value!==ADMIN_PIN){$("rMsg").textContent="รหัสไม่ถูกต้อง";return}
+  const btn=$("rGo");btn.disabled=true;$("rMsg").textContent="";
+  try{
+    if(db&&FB){await Promise.all(Array.from({length:JUDGES},(_,i)=>FB.deleteDoc(FB.doc(db,COL,"judge"+(i+1)))))}
+    else{allBallots={}}
+    mySlots={};rsheet.classList.remove("show");render();
+  }catch(e){$("rMsg").textContent="ลบไม่สำเร็จ ("+((e&&e.code)||"error")+")"}
+  btn.disabled=false;
+};
+
+// ----- เชื่อมฐานข้อมูลแบบเรียลไทม์ (Firebase Firestore) -----
+(async function(){
+  try{const s=localStorage.getItem("judge");if(s&&+s>=1&&+s<=JUDGES)me=+s}catch(e){}
+  render();
+  try{
+    const V="13.4.0",B="https://www.gstatic.com/firebasejs/"+V+"/";
+    const [a,f]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-firestore.js")]);
+    FB=f;db=f.getFirestore(a.initializeApp(firebaseConfig));
+  }catch(e){db=null}
+  if(!db){banner("โหลด Firebase ไม่ได้ จึงยังไม่แชร์คะแนนระหว่างเครื่อง (ถ้าเปิดในตัวดูไฟล์ของแอป ให้เปิดจากลิงก์ที่อัปโหลดขึ้นเว็บแทน)");initMine();render();return}
+  const timer=setTimeout(()=>banner("ยังเข้าถึงข้อมูลไม่ได้ อาจเป็นเพราะอินเทอร์เน็ต ข้อมูลที่เห็นอาจไม่ล่าสุด"),10000);
+  FB.onSnapshot(FB.collection(db,COL),snap=>{
+    allBallots={};snap.docs.forEach(d=>{allBallots[d.id]=d.data()});
+    if(!snap.metadata.fromCache){clearTimeout(timer);banner("")}
+    gotSnap=true;initMine();
+    if(me&&inited&&!saving){const srv=clean(allBallots["judge"+me]);if(JSON.stringify(srv)!==JSON.stringify(mySlots))mySlots=srv}
+    render();
+    if(pickScore)drawList();
+  },err=>{clearTimeout(timer);banner("เชื่อมต่อข้อมูลไม่ได้ ("+((err&&err.code)||"error")+")"+(err&&err.code==="permission-denied"?" ตรวจสอบ Firestore Rules":""))});
+})();
+</script>
+</body>
+</html>
