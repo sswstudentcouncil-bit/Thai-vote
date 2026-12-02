@@ -18,6 +18,20 @@ h1{font-size:20px;margin:4px 0 0}
 .sub{color:var(--mute);font-size:13px;margin:0 0 12px}
 .banner{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:8px 12px;font-size:13px;margin-bottom:10px;display:none}
 .badge{background:var(--accent);color:var(--accent-ink);border-radius:14px;padding:14px;text-align:center;font-size:20px;font-weight:700;margin:8px 0 14px}
+.label{font-size:13px;color:var(--mute);margin:8px 0 6px}
+.judges{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.chip{padding:8px 0;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-size:20px;font-weight:700;cursor:pointer}
+.chip span{display:block;font-size:11px;font-weight:400;min-height:16px}
+.chip:disabled{cursor:default}
+.chip.taken{opacity:.4}
+.chip.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.g{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.g.has{border-color:var(--accent)}
+.g.off{opacity:.5;pointer-events:none}
+.sc{display:flex;gap:6px;margin-top:8px}
+.sc button{flex:1;padding:10px 0;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.sc button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.sc button.taken{opacity:.4;cursor:default}
 .notice{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center;color:var(--mute);margin-top:8px}
 .prog{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin:6px 0}
 .slot{display:flex;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;margin-bottom:8px;cursor:pointer;min-height:62px}
@@ -61,7 +75,9 @@ h2{font-size:15px;margin:18px 0 8px}
 
   <section id="vJudge">
     <div class="badge" id="badge" style="display:none"></div>
-    <div class="notice" id="noJudge" style="display:none">กรุณาเปิดจากลิงก์ประจำตัวของกรรมการแต่ละท่าน<br>หากไม่มีลิงก์ โปรดติดต่อผู้จัดงาน</div>
+    <div class="label" id="jlabel">เลือกว่าคุณคือกรรมการคนที่</div>
+    <div class="judges" id="judges"></div>
+    <div class="notice" id="noJudge" style="display:none">แตะเลือกเบอร์กรรมการของคุณด้านบนก่อน<br><span class="small">เลือกแล้วเปลี่ยนไม่ได้ และคนอื่นจะเลือกเบอร์นี้ไม่ได้</span></div>
     <div id="slotsBox" style="display:none">
       <div class="prog"><span>เลือกแล้ว <b id="cnt">0</b>/3 กลุ่ม</span><span>แต่ละคะแนนใช้ได้ครั้งเดียว</span></div>
       <div id="slots"></div>
@@ -88,6 +104,16 @@ h2{font-size:15px;margin:18px 0 8px}
   </div>
 </div>
 
+<div class="sheet" id="csheet">
+  <div class="panel">
+    <div class="ph"><b id="cTitle"></b><button class="x" id="cClose">✕</button></div>
+    <p class="small" style="margin:0 0 8px">เมื่อยืนยันแล้ว จะเปลี่ยนเบอร์ไม่ได้ และคนอื่นจะเลือกเบอร์นี้ไม่ได้ จนกว่าแอดมินจะรีเซ็ตทั้งหมด</p>
+    <div class="small" id="cMsg" style="min-height:22px;color:var(--accent)"></div>
+    <button class="btn danger" id="cGo">ยืนยัน</button>
+    <button class="btn" id="cCancel">ยกเลิก</button>
+  </div>
+</div>
+
 <div class="sheet" id="psheet">
   <div class="panel">
     <div class="ph"><b>เข้าสู่ส่วนแอดมิน</b><button class="x" id="pinClose">✕</button></div>
@@ -100,7 +126,7 @@ h2{font-size:15px;margin:18px 0 8px}
 <div class="sheet" id="rsheet">
   <div class="panel">
     <div class="ph"><b>รีเซ็ตคะแนนทั้งหมด</b><button class="x" id="rClose">✕</button></div>
-    <p class="small" style="margin:0 0 8px">คะแนนของกรรมการทั้ง 5 คนจะถูกลบถาวร กู้คืนไม่ได้</p>
+    <p class="small" style="margin:0 0 8px">คะแนนของกรรมการทั้ง 5 คนจะถูกลบถาวร และทุกเบอร์จะว่างให้เลือกใหม่ กู้คืนไม่ได้</p>
     <div class="small" id="rMsg" style="min-height:22px;color:var(--accent)"></div>
     <button class="btn danger" id="rGo">ยืนยันลบคะแนนทั้งหมด</button>
     <button class="btn" id="rCancel">ยกเลิก</button>
@@ -118,6 +144,7 @@ const firebaseConfig = {
   appId: "1:831928658343:web:aa738e163a73823480ee82"
 };
 const COL = "thaiVoteGroups";
+const CLAIMS = "thaiVoteClaims";
 const JUDGES=5, PICKS=3;
 const ADMIN_PIN="2569"; // รหัสแอดมิน เปลี่ยนได้ตรงนี้
 
@@ -129,17 +156,13 @@ const short=n=>n.replace("กลุ่มสาระการเรียนร
 const $=id=>document.getElementById(id);
 function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
-let db=null, me=null, mySlots={}, inited=false, gotSnap=false, allBallots={}, pickScore=null, adminOk=false;
-
-// กรรมการแต่ละคนเปิดจากลิงก์ ?judge=1..5
-function readJudge(){
-  let n=0;
-  try{n=+new URLSearchParams(location.search).get("judge")}catch(e){}
-  if(Number.isInteger(n)&&n>=1&&n<=JUDGES){try{localStorage.setItem("judge",n)}catch(e){}return n}
-  try{n=+localStorage.getItem("judge")}catch(e){n=0}
-  return Number.isInteger(n)&&n>=1&&n<=JUDGES?n:null;
-}
-me=readJudge();
+let db=null, me=null, mySlots={}, inited=false, gotSnap=false, allBallots={}, adminOk=false;
+let claims={}, gotClaims=false, claimedLocal=null, claimedAt=0;
+// รหัสประจำเครื่อง ใช้จองเบอร์กรรมการ (เก็บในเบราว์เซอร์)
+const DEVICE=(function(){
+  try{let d=localStorage.getItem("deviceId");if(!d){d=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem("deviceId",d)}return d}
+  catch(e){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
+})();
 
 function clean(b){const o={};if(b&&b.slots&&typeof b.slots==="object"){const used={};
   for(let s=1;s<=PICKS;s++){const t=b.slots[s];if(typeof t==="string"&&NAME[t]&&!used[t]){o[s]=t;used[t]=1}}}return o}
@@ -172,10 +195,59 @@ function render(){
   $("foot").style.display=view==="judge"?"block":"none";
   if(view==="judge")renderJudge();else renderAdmin();
 }
+function renderJudges(){
+  const lbl=$("jlabel");
+  $("badge").style.display=me?"block":"none";
+  $("badge").textContent=me?"คุณคือกรรมการคนที่ "+me:"";
+  lbl.style.display=me?"none":"block";
+  $("judges").style.display=me?"none":"grid";
+  lbl.textContent="เลือกว่าคุณคือกรรมการคนที่ (เลือกแล้วเปลี่ยนไม่ได้)";
+  const box=$("judges");box.textContent="";
+  for(let n=1;n<=JUDGES;n++){
+    const owner=claims["judge"+n];
+    const other=!!(owner&&owner.deviceId!==DEVICE);
+    const mine=me===n;
+    const b=el("button","chip"+(mine?" on":"")+(other?" taken":""));
+    b.appendChild(el("b",null,String(n)));
+    b.appendChild(el("span",null,mine?"ของคุณ":other?"มีคนเลือกแล้ว":""));
+    b.disabled=!mine&&(!!me||other||(!!db&&!gotClaims));
+    b.onclick=()=>{if(!me&&!other)askClaim(n)};
+    box.appendChild(b);
+  }
+}
+// ----- จองเบอร์กรรมการ (หนึ่งเครื่องต่อหนึ่งเบอร์ จนกว่าแอดมินรีเซ็ต) -----
+const csheet=$("csheet");let pendingJudge=null;
+function askClaim(n){pendingJudge=n;$("cTitle").textContent="ยืนยันเป็นกรรมการคนที่ "+n;$("cMsg").textContent="";csheet.classList.add("show")}
+async function claim(n){
+  if(!db||!FB){me=n;inited=false;mySlots={};initMine();return}
+  await FB.runTransaction(db,async tx=>{
+    const ref=FB.doc(db,CLAIMS,"judge"+n);
+    const snap=await tx.get(ref);
+    if(snap.exists()&&snap.data().deviceId!==DEVICE){const err=new Error("taken");err.code="taken";throw err}
+    tx.set(ref,{judge:n,deviceId:DEVICE,at:Date.now()});
+  });
+  me=n;claimedLocal=n;claimedAt=Date.now();inited=false;mySlots={};initMine();
+}
+$("cGo").onclick=async()=>{
+  const n=pendingJudge,btn=$("cGo");if(!n||me)return;
+  btn.disabled=true;$("cMsg").textContent="";
+  try{await claim(n);csheet.classList.remove("show");render()}
+  catch(e){$("cMsg").textContent=(e&&e.code==="taken")?"เบอร์นี้มีคนเลือกไปแล้ว":"เลือกไม่สำเร็จ ("+((e&&e.code)||"error")+") ลองใหม่อีกครั้ง"}
+  btn.disabled=false;
+};
+$("cClose").onclick=$("cCancel").onclick=()=>csheet.classList.remove("show");
+csheet.addEventListener("click",e=>{if(e.target===csheet)csheet.classList.remove("show")});
+function syncMe(){
+  if(!db)return;
+  let f=null;
+  for(let n=1;n<=JUDGES;n++){const c=claims["judge"+n];if(c&&c.deviceId===DEVICE)f=n}
+  if(f===null&&claimedLocal&&Date.now()-claimedAt<5000)f=claimedLocal;
+  if(f!==me){me=f;inited=false;mySlots={}}
+  initMine();
+}
 function renderJudge(){
   const has=!!me;
-  $("badge").style.display=has?"block":"none";
-  $("badge").textContent=has?"คุณคือกรรมการคนที่ "+me:"";
+  renderJudges();
   $("noJudge").style.display=has?"none":"block";
   $("slotsBox").style.display=has?"block":"none";
   if(!has)return;
@@ -195,6 +267,28 @@ function renderJudge(){
     box.appendChild(r);
   }
 }
+// ----- เลือกกลุ่มสาระฯ (ป๊อปอัพ) : กลุ่มที่ให้คะแนนอื่นไปแล้วเลือกซ้ำไม่ได้ -----
+let pickScore=null;
+function openPicker(s){
+  pickScore=s;$("pTitle").textContent="เลือกกลุ่มสาระฯ ให้ "+s+" คะแนน";
+  $("sheet").classList.add("show");drawList();
+}
+function closePicker(){$("sheet").classList.remove("show");pickScore=null}
+function drawList(){
+  const usedAt={};Object.keys(mySlots).forEach(k=>usedAt[mySlots[k]]=k);
+  const box=$("plist");box.textContent="";
+  GROUPS.forEach(g=>{
+    const b=el("button","opt");b.appendChild(el("span",null,g.name));
+    const u=usedAt[g.id];
+    if(u&&Number(u)!==pickScore){b.disabled=true;b.appendChild(el("span","small","ให้ "+u+" คะแนนแล้ว"))}
+    else if(u){b.appendChild(el("span","small","เลือกอยู่"))}
+    b.onclick=()=>{mySlots[pickScore]=g.id;closePicker();save();render()};
+    box.appendChild(b);
+  });
+}
+$("pClose").onclick=closePicker;
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closePicker()});
+
 function renderAdmin(){
   if(!adminOk){setView("judge");return}
   const {T,C}=totals();
@@ -223,31 +317,11 @@ function renderAdmin(){
     const sl=clean(allBallots["judge"+n]),k=Object.keys(sl).length;
     const c=el("div","res");
     c.appendChild(el("div","nm","กรรมการคนที่ "+n+(k===PICKS?" ✓":" (ยังไม่ครบ "+k+"/"+PICKS+")")));
+    c.appendChild(el("div","small",claims["judge"+n]?"เบอร์นี้มีเครื่องจองแล้ว":"เบอร์นี้ยังว่าง"));
     for(let s=PICKS;s>=1;s--)c.appendChild(el("div","small",s+" คะแนน: "+(sl[s]?short(NAME[sl[s]]):"-")));
     bj.appendChild(c);
   }
 }
-
-// ----- เลือกกลุ่มสาระฯ -----
-function openPicker(s){
-  pickScore=s;$("pTitle").textContent="เลือกกลุ่มสาระฯ ให้ "+s+" คะแนน";
-  $("sheet").classList.add("show");drawList();
-}
-function closePicker(){$("sheet").classList.remove("show");pickScore=null}
-function drawList(){
-  const usedAt={};Object.keys(mySlots).forEach(s=>usedAt[mySlots[s]]=s);
-  const box=$("plist");box.textContent="";
-  GROUPS.forEach(g=>{
-    const b=el("button","opt");b.appendChild(el("span",null,g.name));
-    const u=usedAt[g.id];
-    if(u&&Number(u)!==pickScore){b.disabled=true;b.appendChild(el("span","small","ให้ "+u+" คะแนนแล้ว"))}
-    else if(u){b.appendChild(el("span","small","เลือกอยู่"))}
-    b.onclick=()=>{mySlots[pickScore]=g.id;closePicker();save();render()};
-    box.appendChild(b);
-  });
-}
-$("pClose").onclick=closePicker;
-$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closePicker()});
 
 // ----- แอดมิน -----
 const psheet=$("psheet"), rsheet=$("rsheet");
@@ -267,8 +341,8 @@ rsheet.addEventListener("click",e=>{if(e.target===rsheet)rsheet.classList.remove
 $("rGo").onclick=async()=>{
   const btn=$("rGo");btn.disabled=true;$("rMsg").textContent="";
   try{
-    if(db&&FB){await Promise.all(Array.from({length:JUDGES},(_,i)=>FB.deleteDoc(FB.doc(db,COL,"judge"+(i+1)))))}
-    else{allBallots={}}
+    if(db&&FB){await Promise.all(Array.from({length:JUDGES},(_,i)=>FB.deleteDoc(FB.doc(db,COL,"judge"+(i+1)))).concat(Array.from({length:JUDGES},(_,i)=>FB.deleteDoc(FB.doc(db,CLAIMS,"judge"+(i+1))))))}
+    else{allBallots={};claims={};me=null}
     mySlots={};rsheet.classList.remove("show");render();
   }catch(e){$("rMsg").textContent="ลบไม่สำเร็จ ("+((e&&e.code)||"error")+")"}
   btn.disabled=false;
@@ -290,8 +364,11 @@ $("rGo").onclick=async()=>{
     gotSnap=true;initMine();
     if(me&&inited&&!saving){const srv=clean(allBallots["judge"+me]);if(JSON.stringify(srv)!==JSON.stringify(mySlots))mySlots=srv}
     render();
-    if(pickScore)drawList();
   },err=>{clearTimeout(timer);banner("เชื่อมต่อข้อมูลไม่ได้ ("+((err&&err.code)||"error")+")"+(err&&err.code==="permission-denied"?" ตรวจสอบ Firestore Rules":""))});
+  FB.onSnapshot(FB.collection(db,CLAIMS),snap=>{
+    claims={};snap.docs.forEach(d=>{claims[d.id]=d.data()});
+    gotClaims=true;syncMe();render();
+  },err=>{banner("เชื่อมต่อข้อมูลเบอร์กรรมการไม่ได้ ("+((err&&err.code)||"error")+")")});
 })();
 </script>
 </body>
